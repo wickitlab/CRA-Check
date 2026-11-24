@@ -33,7 +33,9 @@ runs:
 
     - name: Generate SBOM (CycloneDX)
       shell: bash
-      run: syft scan "dir:${{ inputs.path }}" -o cyclonedx-json=cra-sbom.json
+      env:
+        CRA_PATH: ${{ inputs.path }}
+      run: syft scan "dir:$CRA_PATH" -o cyclonedx-json=cra-sbom.json
 
     - name: Scan for vulnerabilities
       shell: bash
@@ -42,14 +44,17 @@ runs:
 
     - name: Generate CRA report + evidence
       shell: bash
+      env:
+        CRA_PATH: ${{ inputs.path }}
+        CRA_FAIL_ON: ${{ inputs.fail-on }}
       run: |
         python3 "${{ github.action_path }}/cra_report.py" \
           --sbom cra-sbom.json \
           --grype grype.json \
-          --repo-dir "${{ inputs.path }}" \
+          --repo-dir "$CRA_PATH" \
           --out-md cra-report.md \
           --out-json cra-evidence.json \
-          --fail-on "${{ inputs.fail-on }}"
+          --fail-on "$CRA_FAIL_ON"
 
     - name: Add report to job summary
       if: always()
