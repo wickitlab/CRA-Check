@@ -96,6 +96,18 @@ Hard requirements `fail` (missing SBOM, a Critical at release, a known-exploited
 | `fail-on` | `off` | Exit policy: `off`, `high` or `critical` |
 | `artifact-name` | `cra-evidence` | Name of the uploaded evidence artifact |
 
+### Exit codes
+
+The action exits `0` unless `fail-on` says otherwise:
+
+| `fail-on` | Exits `1` when |
+| --- | --- |
+| `off` (default) | never |
+| `high` | a high or critical finding is present |
+| `critical` | a critical finding is present |
+
+`cra-evidence.json` and `cra-report.md` are written before the gate is applied, so a failing run still leaves its evidence behind to upload.
+
 ## Run the report generator locally
 
 Run it against existing scanner output (a Syft CycloneDX SBOM and, optionally, a Grype JSON result):
