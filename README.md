@@ -19,7 +19,7 @@ It is a composite GitHub Action plus one dependency-free Python script (`cra_rep
 - [Inputs](#inputs)
 - [Run the report generator locally](#run-the-report-generator-locally)
 - [Apify Actor (not published)](#apify-actor-not-published)
-- [State of CRA Readiness](#state-of-cra-readiness)
+- [State of CRA readiness](#state-of-cra-readiness)
 - [Security](#security)
 - [What's not yet built](#whats-not-yet-built)
 - [License](#license)
@@ -132,7 +132,7 @@ With the `sealed` option it also writes `cra-evidence-sealed.json`, a signed cop
 
 How sealing and verification work is in [HOW_IT_WORKS.md](HOW_IT_WORKS.md). Pricing notes are in [docs/apify-pricing.md](docs/apify-pricing.md) and draft listings for AI-tool directories are in [docs/listings/](docs/listings/).
 
-## State of CRA Readiness
+## State of CRA readiness
 
 [`state-of-cra/`](state-of-cra/) is a survey scaffold. It aggregates many `cra-evidence.json` files into one ecosystem readiness report: the share of projects shipping with an SBOM, with unresolved Critical findings, with a disclosure policy, and a per-check pass rate. Run it against the bundled synthetic samples with `python state-of-cra/aggregate.py`; see [state-of-cra/README.md](state-of-cra/README.md) to produce a real survey.
 
