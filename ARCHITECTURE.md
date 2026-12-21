@@ -11,7 +11,7 @@ account, nothing leaves the CI runner.
 - Report generator: Python 3, stdlib only, no dependencies (`cra_report.py`)
 - Apify Actor: `apify_actor/` + `.actor/`, a second front end over the same `cra_report.py` (Apify SDK pinned in `apify_actor/requirements.txt`, used only inside the Actor image)
 - Sealing and verification: `cryptography` (ECDSA P-256), pinned in `apify_actor/requirements.txt`, used only by the Actor and its verify command
-- Tests: pytest, run in CI on every pull request; the Apify SDK is mocked, so no account or network is needed
+- Tests: pytest, run in CI on every pull request; the Apify SDK is mocked, and one test holds the mock to the real SDK's signatures, so no account or network is needed
 
 ## Component breakdown
 

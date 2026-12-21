@@ -2,6 +2,7 @@
 network is used: DNS resolution and HTTP opening are patched."""
 
 import asyncio
+import inspect
 import json
 import logging
 import os
@@ -551,3 +552,24 @@ def test_charge_is_the_last_step(monkeypatch):
     actor.set_value, actor.push_data, actor.charge = set_value, push_data, charge
     assert run_actor(actor).ok
     assert order == ["set_value", "set_value", "push_data", "charge"]
+
+
+# --- the real Apify SDK ----------------------------------------------------
+
+def test_the_installed_sdk_takes_every_call_the_actor_makes():
+    """Every other test drives a fake Actor. This one binds main.py's calls to the real SDK's
+    signatures, so a bump that drops or renames one fails here and not on Apify."""
+    actor = pytest.importorskip("apify").Actor
+    calls = {
+        "init": ((), {}),
+        "get_input": ((), {}),
+        "get_charging_manager": ((), {}),
+        "set_value": (("KEY", {}), {"content_type": "application/json"}),
+        "push_data": (({},), {}),
+        "charge": (("event",), {"count": 1, "idempotency_key": "run"}),
+        "exit": ((), {"status_message": "done"}),
+        "fail": ((), {"exception": ValueError("x"), "status_message": "failed"}),
+    }
+    for name, (args, kwargs) in calls.items():
+        inspect.signature(getattr(actor, name)).bind(*args, **kwargs)
+    assert hasattr(actor.log, "error") and hasattr(actor.log, "exception")
