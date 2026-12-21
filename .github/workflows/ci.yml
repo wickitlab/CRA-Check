@@ -23,7 +23,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - run: pip install pytest cryptography==49.0.0
+      # The Actor's own pins, so the tests run on what it ships and on every bump Dependabot proposes.
+      - run: pip install pytest -r apify_actor/requirements.txt
 
       - name: Lint the report generator compiles
         run: python -m py_compile cra_report.py
